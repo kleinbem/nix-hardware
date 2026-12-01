@@ -65,7 +65,7 @@
           rpi5 = {
             imports = [
               inputs.nixos-hardware.nixosModules.raspberry-pi-5
-              (import ./rpi5.nix { inherit (inputs) nixos-hardware; })
+              ./rpi5.nix
             ];
           };
           orin-nano = {
