@@ -24,5 +24,5 @@ jobs:
           # absent (fork PRs, Dependabot).
           netbird-setup-key: ${{ secrets.NETBIRD_SETUP_KEY_EPHEMERAL }}
           attic-token: ${{ secrets.ATTIC_PULL_TOKEN }}
-      - run: nix flake check --keep-going --override-input nix-devshells github:kleinbem/nix-devshells
-      - run: nix fmt --override-input nix-devshells github:kleinbem/nix-devshells -- --fail-on-change
+      - run: nix flake check --keep-going
+      - run: nix fmt -- --fail-on-change
