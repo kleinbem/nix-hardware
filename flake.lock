@@ -308,11 +308,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1797293811,
-        "narHash": "sha256-j90XdkmQWDy/rBTncKRCzfrYyV0fGlbKrFE1j0QHBVM=",
+        "lastModified": 1797379810,
+        "narHash": "sha256-sJt4/ERxZ1c/kPSlnsNR6G+GUE/dMXF7fPtIhjrV8dg=",
         "owner": "anduril",
         "repo": "jetpack-nixos",
-        "rev": "f982d37763842afd1768d6bdd0adc3d8eb52d791",
+        "rev": "7b73d5fa3bc27d9de571a16404c6b1f4ea09cf1d",
         "type": "github"
       },
       "original": {
@@ -696,11 +696,11 @@
     },
     "nixpkgs_5": {
       "locked": {
-        "lastModified": 1797189117,
-        "narHash": "sha256-vrZ57D6py3H5lm1PIVOoIsn2MKetRMkXCz/YKuyb19A=",
+        "lastModified": 1797333387,
+        "narHash": "sha256-9v7b6pvlx1WyNgmmyRbquy/NZUev21epOQBK3x6jFUM=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "39b5f66b5e5b20ccd09f8bb68dfb44126068fe94",
+        "rev": "0e38b80e89954d74990f056730ca713b6d95cdd6",
         "type": "github"
       },
       "original": {
