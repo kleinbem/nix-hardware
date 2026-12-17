@@ -37,7 +37,7 @@
     kernelParams = [ "console=ttyTCU0,115200" ];
 
     # nix-gantry's egress table needs nftables pieces the L4T kernel still
-    # lacks (anduril/jetpack-nixos#640 added only ct and fib). Without them container
+    # lacks (jetpack-nixos added only ct and fib). Without them container
     # rulesets fail to load and containers run with no firewall at all.
     # tracking: kleinbem/nix-hardware#107
     kernelPatches = [
