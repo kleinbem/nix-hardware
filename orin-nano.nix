@@ -1,6 +1,6 @@
 # orin-nano.nix — NVIDIA Jetson Orin Nano hardware module
 # Import it through the flake's nixosModules.orin-nano, which adds jetpack-nixos.
-{ lib, pkgs, ... }:
+{ lib, ... }:
 
 {
   # ─── Jetson Orin Nano Configuration ────────────────────────
@@ -36,19 +36,15 @@
     # Enable the serial console for debugging
     kernelParams = [ "console=ttyTCU0,115200" ];
 
-    # JetPack's defconfig lacks nftables pieces the NixOS firewall (fib rpfilter,
-    # ct state) and nix-gantry's egress table need. Without them container
+    # nix-gantry's egress table needs nftables pieces the L4T kernel still
+    # lacks (jetpack-nixos added only ct and fib). Without them container
     # rulesets fail to load and containers run with no firewall at all.
-    # upstream: anduril/jetpack-nixos#593 (tracking: kleinbem/nix-hardware#107)
+    # tracking: kleinbem/nix-hardware#107
     kernelPatches = [
       {
         name = "nftables-fleet";
         patch = null;
         structuredExtraConfig = with lib.kernel; {
-          NFT_CT = module;
-          NFT_FIB_IPV4 = module;
-          NFT_FIB_IPV6 = module;
-          NFT_FIB_INET = module;
           NFT_REDIR = module;
           NFT_LIMIT = module;
           NFT_HASH = module;
@@ -58,10 +54,7 @@
           NFT_CONNLIMIT = module;
         };
       }
-    ]
-    # The L4T 5.15 tools/ lack __u128, which Linux 7.3 UAPI headers use on arm64.
-    # tracking: kleinbem/nix-hardware#122
-    ++ lib.optional (pkgs.kernelPatches ? tools_128bit_types) pkgs.kernelPatches.tools_128bit_types;
+    ];
   };
 
   # Support for CUDA and hardware acceleration
